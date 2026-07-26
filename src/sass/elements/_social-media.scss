@@ -42,7 +42,9 @@
 		//    @extend .fa-star-o;
                     background-color: #ccc;
                     border-color: #ccc;
-                    color: white;
+                    // Light grey brand colour: a white glyph is invisible at
+                    // rest, so use the dark text colour instead.
+                    color: $color-text;
                 }
                 &[href*="diaspora.com"]:before {
                     @include px2rem($font-size-socialmedia-icon * 2, $font-size-base , $font-size-base * 2);
@@ -59,7 +61,8 @@
 		    @extend .fa-delicious;
                     background-color: #eeeeee;
                     border-color: #eeeeee;
-                    color: white;
+                    // Near-white brand colour, dark glyph keeps it readable.
+                    color: $color-text;
 		}
                 &[href*="delicious.com"]:focus,
                 &[href*="delicious.com"]:hover {
@@ -184,7 +187,9 @@
 		    @extend .fa-snapchat;
                     background-color: #fffc00;
                     border-color: #fffc00;
-                    color: white;
+                    // Snapchat yellow: a white glyph disappears, the brand mark
+                    // is a dark ghost anyway, so use the dark text colour.
+                    color: $color-text;
 		}
                 &[href*="snapchat.com"]:focus,
                 &[href*="snapchat.com"]:hover {
