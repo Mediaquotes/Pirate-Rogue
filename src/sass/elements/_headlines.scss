@@ -318,12 +318,18 @@ h3 {
 	    text-align: center;
 	    padding-right: 0;
     }
-    .blog #primary .hentry.has-post-thumbnail:nth-child(4n+1) .entry-header h2.entry-title, 
-    .section-one-column-one .entry-header h2.entry-title, 
+    .section-one-column-one .entry-header h2.entry-title,
     .section-three-column-one .entry-header h2.entry-title,
     #front-section-four .entry-header h2.entry-title {
-	    @include px2rem( $font-size-h2-entryheader-1060);	   
-	    
+	    @include px2rem( $font-size-h2-entryheader-1060);
+
+    }
+    /* The highlighted blogroll post (every 4n+1) previously shared the 48px
+       hero size. That is too large in the listing: long titles wrap and push
+       into the post above. A smaller size keeps the featured emphasis without
+       the overlap. */
+    .blog #primary .hentry.has-post-thumbnail:nth-child(4n+1) .entry-header h2.entry-title {
+	    @include px2rem( $font-size-h2-entryheader-blogroll-1060);
     }
     #front-section-fourcolumn .type-post .entry-header h2.entry-title, 
     .recommended-posts-wrap #jp-relatedposts .jp-relatedposts-items-visual h4.jp-relatedposts-post-title {
