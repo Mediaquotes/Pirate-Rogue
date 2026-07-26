@@ -410,14 +410,20 @@
   padding-right: 4px;
 }
 
-.page  #primary .blogroll .hentry .entry-thumbnail, 
-.blog #primary .hentry .entry-thumbnail, 
-.archive #primary .hentry .entry-thumbnail, 
+.page  #primary .blogroll .hentry .entry-thumbnail,
+.blog #primary .hentry .entry-thumbnail,
+.archive #primary .hentry .entry-thumbnail,
 .search-results #primary .hentry .entry-thumbnail {
   width: 32.1875%;
   /* -- 103px at 320px ---*/
   margin: 0 0 0 10px;
   float: right;
+  img {
+    /* SVG featured images have no intrinsic pixel size and collapse to zero
+       width when only max-width is set, so the browser shows the alt text.
+       An explicit width relative to the thumbnail box makes them render. */
+    width: 100%;
+  }
 }
 
 
