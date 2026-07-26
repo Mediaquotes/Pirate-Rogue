@@ -42,10 +42,23 @@
     opacity: 1;
 
   span {
-    display: none;
+    // Keep the label in the accessibility tree instead of display:none, so
+    // the icon-only button has an accessible name for screen readers.
+    @extend .screen-reader-text;
   }
   &:before {
     display: block;
+  }
+}
+
+/* Visible keyboard focus indicator for the icon toggle buttons. outline:none
+   above hides the default ring, so restore a clear, on-brand ring. Scoped to
+   focus-visible so it only shows for keyboard users, not mouse clicks. */
+.overlay-btn,
+.search-open {
+  &:focus-visible {
+    outline: 3px solid $color-main;
+    outline-offset: 2px;
   }
 }
 

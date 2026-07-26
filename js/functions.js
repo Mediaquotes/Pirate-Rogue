@@ -30,10 +30,13 @@
                     offset_top: 80
                 });
             }
-             // Make overlay navi non-tabable, if desktop navi is shown
-            if ( window.innerWidth >= 1060 ) {
-                $('#overlay-nav a').attr("tabindex","-1");
-            }
+            // The off-canvas menu is visually hidden (moved off-screen) while
+            // closed, so none of its controls must be reachable by keyboard
+            // until it is opened. Done here (after the dropdown toggles below
+            // have been created) so they are covered too. This used to depend
+            // on window.innerWidth and was evaluated only once, which left the
+            // menu unreachable when the page was zoomed.
+            setOffcanvasFocusable( false );
            
             var pcol = $("#printhead").css("color");
             var pcon =  $("#printhead").css("content"); 
@@ -47,22 +50,55 @@
 
 	});
 
-	// Overlay (main menu + widget area) open/close
-	$('.overlay-open').on( 'click', function () {
-		$('html').addClass('overlay-show');
-		$('body').addClass('overlay-show');
+	// Overlay (main menu + widget area) open/close.
+	// Keeps aria-expanded / aria-hidden in sync and moves keyboard focus into
+	// the overlay on open and back to the trigger on close, so the menu is
+	// fully operable with the keyboard (also when the page is zoomed).
+	var $overlayToggles = $('.overlay-open'),
+		$offcanvas = $('#inner-offcanvas-wrap'),
+		lastOverlayTrigger = null;
+
+	// Toggle whether the off-canvas controls take part in keyboard tabbing.
+	function setOffcanvasFocusable( focusable ) {
+		var $items = $offcanvas.find('a, button, input, select, textarea');
+		if ( focusable ) {
+			$items.removeAttr('tabindex');
+		} else {
+			$items.attr('tabindex', '-1');
+		}
+	}
+
+	function openOverlay() {
+		$('html, body').addClass('overlay-show');
+		$overlayToggles.attr('aria-expanded', 'true');
+		$offcanvas.attr('aria-hidden', 'false');
+		setOffcanvasFocusable( true );
+		$('#overlay-close').focus();
+	}
+
+	function closeOverlay() {
+		if ( ! $body.hasClass('overlay-show') ) {
+			return;
+		}
+		$('html, body').removeClass('overlay-show');
+		$overlayToggles.attr('aria-expanded', 'false');
+		$offcanvas.attr('aria-hidden', 'true');
+		setOffcanvasFocusable( false );
+		if ( lastOverlayTrigger && lastOverlayTrigger.is(':visible') ) {
+			lastOverlayTrigger.focus();
+		}
+		lastOverlayTrigger = null;
+	}
+
+	$overlayToggles.on( 'click', function () {
+		lastOverlayTrigger = $(this);
+		openOverlay();
 	});
 
-	$('#overlay-close').on( 'click', function () {
-		$('html').removeClass('overlay-show');
-		$('body').removeClass('overlay-show');
-	});
+	$('#overlay-close').on( 'click', closeOverlay );
 
 	// Hide Desktop Off Canvas Menu on Click into main website area
-	$('#overlay-wrap').on( 'click', function () {
-		$('html').removeClass('overlay-show');
-		$('body').removeClass('overlay-show');
-	});
+	$('#overlay-wrap').on( 'click', closeOverlay );
 
 	// Mobile Widget Area open/close
 	$('#offcanvas-widgets-open').on( 'click', function () {
@@ -78,19 +114,36 @@
 		$('body').addClass('comments-show');
 	});
 
-	// Desktio Search open/close
-	$('.search-open').on( 'click', function () {
-		$('body').toggleClass('desktop-search-show');
-                var searchInput = $('.desktop-search input#s');
-                searchInput.focus();
+	// Desktop search open/close, with aria-expanded kept in sync.
+	var $searchToggles = $('.search-open');
+
+	function closeSearch() {
+		$body.removeClass('desktop-search-show');
+		$searchToggles.attr('aria-expanded', 'false');
+	}
+
+	$searchToggles.on( 'click', function () {
+		if ( $body.hasClass('desktop-search-show') ) {
+			closeSearch();
+		} else {
+			$body.addClass('desktop-search-show');
+			$searchToggles.attr('aria-expanded', 'true');
+			$('.desktop-search input#s').focus();
+		}
 	});
-        
-        $('.desktop-search').focusout(function() {
-		$('body').removeClass('desktop-search-show');
+
+	$('.desktop-search').focusout(function() {
+		closeSearch();
 	});
-        
-	$('.search-close').on( 'click', function () {
-		$('body').removeClass('desktop-search-show');
+
+	$('.search-close').on( 'click', closeSearch );
+
+	// Escape closes whichever overlay is open.
+	$(document).on( 'keyup', function ( e ) {
+		if ( e.key === 'Escape' || e.keyCode === 27 ) {
+			closeOverlay();
+			closeSearch();
+		}
 	});
         
         
