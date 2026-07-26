@@ -71,30 +71,25 @@ h1 {
     &.entry-title,
     .archive-header &.archive-title,
     .site-content &,
-    .entry-content & {       
+    .entry-content & {
         text-transform: uppercase;
         border-bottom: 7px;
         border-style:  solid;
         margin-bottom: 50px;
-        display: table-cell;
+        /* display:table shrink-wraps to the text (keeping the underline as
+           wide as the title) while, unlike display:table-cell, honouring
+           margin-bottom and reserving height when a long title wraps to a
+           second line. Without this a long tag name slides behind the bar
+           above it. The former ::after filler cell relied on selectors like
+           h1::after.entry-title, which are invalid, so it never rendered. */
+        display: table;
         padding-bottom: 1px;
 
         & + * {
-          margin-top: 20px;  
+          margin-top: 20px;
         }
     }
-    .single-post .entry-header &::after.entry-title,
-    .entry-header &::after.entry-title,
-    .page &::after.entry-title,
-    .attachment &::after.entry-title,
-    .archive-header &::after.archive-title
-    article &::after,
-    .entry-content &::after {
-        content: " ";
-        display: table-cell;
-        width: 100%;
-    }
-    
+
     .h1noupper &,
     .h1noupper .entry-header &.entry-title,
     .h1noupper.page &.entry-title {
