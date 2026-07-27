@@ -113,30 +113,12 @@
   padding-top: 20px;
 }
 
-#offcanvas-widgets-open {
-  margin-bottom: 20px;
-  outline: none;
-  width: 89.375%;
-  background: transparent;
-  display: block;
-  padding: 14px 0;
-  border: 2px solid #2b2b2b;
-  font-size: 15px;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  text-align: center;
-}
-
+/* The off-canvas widget area is shown directly. It used to be collapsed
+   behind an "Info" toggle button that gave no visible feedback and was
+   redundant with the wider-screen behaviour, which already shows it. */
 .sidebar-offcanvas {
-  display: none;
-  padding: 0 0 30px;
-}
-
-.offcanvas-widgets-show .sidebar-offcanvas, 
-.mobilewidgets-show .sidebar-offcanvas {
   display: block;
+  padding: 0 0 30px;
 }
 
 /* --- Mobile Search --- */
@@ -300,11 +282,7 @@
       }
     }
   }
-  #offcanvas-widgets-open {
-	display: none;
-  }
   #sidebar-offcanvas {
-	display: block !important;
 	.widget {
 	    padding-left: 0;
 	    padding-right: 0;
