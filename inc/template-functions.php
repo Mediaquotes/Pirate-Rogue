@@ -517,7 +517,7 @@ function pirate_rogue_get_image_attributs($id=0) {
 	}   
 
         if (isset($meta['_wp_attachment_metadata']) && is_array($meta['_wp_attachment_metadata'])) {        
-	    $data = unserialize($meta['_wp_attachment_metadata'][0]);
+	    $data = unserialize( $meta['_wp_attachment_metadata'][0], array( 'allowed_classes' => false ) );
 	    if (isset($data['image_meta']) && is_array($data['image_meta'])) {
 		if (isset($data['image_meta']['copyright'])) {
 		       $result['copyright'] = trim(strip_tags($data['image_meta']['copyright']));
@@ -632,11 +632,11 @@ function pirate_rogue_create_schema_publisher($withrahmen = true) {
     if ($src) {
         $out .= '<div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">';
         $out .= '<link itemprop="contentUrl url" href="'.$src.'">';
-        $out .= '<meta itemprop="width" content="'.$width.'">';
-        $out .= '<meta itemprop="height" content="'.$height.'">';
+        $out .= '<meta itemprop="width" content="'.esc_attr( $width ).'">';
+        $out .= '<meta itemprop="height" content="'.esc_attr( $height ).'">';
         $out .= '</div>';
     }
-    $out .= '<meta itemprop="name" content="'.get_bloginfo( 'name' ).'">';
+    $out .= '<meta itemprop="name" content="'.esc_attr( get_bloginfo( 'name' ) ).'">';
     $out .= '<link itemprop="url" href="'.home_url( '/' ).'">';
     if ($withrahmen) {
         $out .= '</div>';
@@ -668,8 +668,8 @@ function pirate_rogue_create_schema_thumbnail($id = 0) {
         $output .= '<div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">';
         $output .= '<link itemprop="thumbnailUrl" href="'.esc_url($thumbimage[0]).'">';
         $output .= '<link itemprop="contentUrl url" href="'.esc_url($imageurl).'">';
-        $output .= '<meta itemprop="width" content="'.$imgwidth.'">';
-        $output .= '<meta itemprop="height" content="'.$imgheight.'">';
+        $output .= '<meta itemprop="width" content="'.esc_attr( $imgwidth ).'">';
+        $output .= '<meta itemprop="height" content="'.esc_attr( $imgheight ).'">';
         $output .= '</div>';
     }
     return $output;
@@ -692,7 +692,7 @@ function pirate_rogue_create_schema_postmeta($id = 0) {
         $author = get_the_author_meta( 'display_name' , $author_id ); 
     }
     $output .= '<div itemprop="author" itemscope itemtype="http://schema.org/Person">';
-    $output .= '<meta itemprop="name" content="'.$author.'">';
+    $output .= '<meta itemprop="name" content="'.esc_attr( $author ).'">';
     $output .= '</div>';
     
     return $output;
@@ -798,9 +798,9 @@ function pirate_rogue_post_gallery($output, $attr) {
         $output .= '<div class="gallery-image-caption">';
         if (!empty($imgvar)) {
             $lightboxattr = '';
-            $output .= $imgvar; 
+            $output .= esc_html( $imgvar ); 
             if ((isset($meta['copyright'])) && ($imgvar !== $meta['copyright'])) {
-                $output .= "<br>".$meta['copyright'];
+                $output .= "<br>".esc_html( $meta['copyright'] );
             }
         }
         if ($attr['link'] != 'none') {
