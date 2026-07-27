@@ -514,11 +514,11 @@ function pirate_rogue_button( $atts, $content = null ) {
     ), $atts));
 
     $class = $class ? ' ' . esc_attr( $class ) : '';
-    $color = ($color) ? ' '.$color. '-btn' : '';
-    $size = ($size) ? ' '.$size. '-btn' : '';
+    $color = ($color) ? ' '.esc_attr( $color ). '-btn' : '';
+    $size = ($size) ? ' '.esc_attr( $size ). '-btn' : '';
     $target = ($target == 'blank') ? ' target="_blank"' : '';
 
-    $out = '<a' .$target. ' class="standard-btn' .$color.$size.$class. '" href="' .$link. '"><span>' .do_shortcode($content). '</span></a>';
+    $out = '<a' .$target. ' class="standard-btn' .$color.$size.$class. '" href="' .esc_url( $link ). '"><span>' .do_shortcode($content). '</span></a>';
 
     return $out;
 }
@@ -615,7 +615,7 @@ function pirate_rogue_shortcode_section_featured_3to1( $atts, $content = null ) 
     $out = pirate_rogue_section_featured_3to1($tag, $cat, $title, $num, $id, 'shortcode-section');
 	
     if (empty($out)) {
-	echo '<p class="box red-box">'.__("No result for category \"$cat\", Tag \"$tag\"",'pirate-rogue').'</p>';	
+	echo '<p class="box red-box">'.esc_html( sprintf( __( 'No result for category "%1$s", Tag "%2$s"', 'pirate-rogue' ), $cat, $tag ) ).'</p>';	
     }
     return $out;
 }
@@ -643,7 +643,7 @@ function pirate_rogue_shortcode_section_featured_1to3( $atts, $content = null ) 
     $out = pirate_rogue_section_featured_1to3($tag, $cat, $title, $num, $id, 'shortcode-section');
 	
     if (empty($out)) {
-	echo '<p class="box red-box">'.__("No result for category \"$cat\", Tag \"$tag\"",'pirate-rogue').'</p>';	
+	echo '<p class="box red-box">'.esc_html( sprintf( __( 'No result for category "%1$s", Tag "%2$s"', 'pirate-rogue' ), $cat, $tag ) ).'</p>';	
     }
     return $out;
 }
@@ -670,7 +670,7 @@ function pirate_rogue_shortcode_section_twocolumn( $atts, $content = null ) {
     $out = pirate_rogue_section_twocolumn($tag, $cat, $title, $num, 'shortcode-section');
 	
     if (empty($out)) {
-	echo '<p class="box red-box">'.__("No result for category \"$cat\", Tag \"$tag\"",'pirate-rogue').'</p>';	
+	echo '<p class="box red-box">'.esc_html( sprintf( __( 'No result for category "%1$s", Tag "%2$s"', 'pirate-rogue' ), $cat, $tag ) ).'</p>';	
     }
     return $out;
 }
@@ -693,7 +693,7 @@ function pirate_rogue_shortcode_blogroll( $atts, $content = null ) {
     $out = pirate_rogue_blogroll($tag, $cat, $num);
 	
     if (empty($out)) {
-	echo '<p class="box red-box">'.__("No result for category \"$cat\", Tag \"$tag\"",'pirate-rogue').'</p>';	
+	echo '<p class="box red-box">'.esc_html( sprintf( __( 'No result for category "%1$s", Tag "%2$s"', 'pirate-rogue' ), $cat, $tag ) ).'</p>';	
     }
     return $out;
 }
@@ -718,7 +718,7 @@ function pirate_rogue_shortcode_articlelist( $atts, $content = null ) {
     $out = pirate_rogue_articlelist($tag, $cat, $num,$class, $title);
 	
     if (empty($out)) {
-	echo '<p class="box red-box">'.__("No result for category \"$cat\", Tag \"$tag\"",'pirate-rogue').'</p>';	
+	echo '<p class="box red-box">'.esc_html( sprintf( __( 'No result for category "%1$s", Tag "%2$s"', 'pirate-rogue' ), $cat, $tag ) ).'</p>';	
     }
     return $out;
 }
