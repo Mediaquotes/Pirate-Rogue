@@ -78,14 +78,14 @@ function pirate_rogue_do_metabox_page_sidebar( $object, $box ) {
 /*-----------------------------------------------------------------------------------*/
 function pirate_rogue_save_metabox_page_sidebar( $post_id, $post ) {
 	/* Verify the nonce before proceeding. */
-	if ( !isset( $_POST['pirate_rogue_metabox_page_sidebar_nonce'] ) || !wp_verify_nonce( $_POST['pirate_rogue_metabox_page_sidebar_nonce'], basename( __FILE__ ) ) )
+	if ( !isset( $_POST['pirate_rogue_metabox_page_sidebar_nonce'] ) || !wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['pirate_rogue_metabox_page_sidebar_nonce'] ) ), basename( __FILE__ ) ) )
 		return $post_id;
 
 
 	/* Check if the current user has permission to edit the post. */
 	if ( !current_user_can( 'edit_page', $post_id ) )
             return;
-       pirate_rogue_save_standard('pirate_rogue_page_sidebar', $_POST['pirate_rogue_page_sidebar'], $post_id, 'page', 'wpeditor');
+       pirate_rogue_save_standard('pirate_rogue_page_sidebar', isset( $_POST['pirate_rogue_page_sidebar'] ) ? wp_unslash( $_POST['pirate_rogue_page_sidebar'] ) : '', $post_id, 'page', 'wpeditor');
 
 }
 /*-----------------------------------------------------------------------------------*/
@@ -120,7 +120,7 @@ function pirate_rogue_do_metabox_attributes( $object, $box ) {
 /*-----------------------------------------------------------------------------------*/
 function pirate_rogue_save_metabox_attributes( $post_id, $post ) {
 	/* Verify the nonce before proceeding. */
-	if ( !isset( $_POST['pirate_rogue_metabox_attributes_nonce'] ) || !wp_verify_nonce( $_POST['pirate_rogue_metabox_attributes_nonce'], basename( __FILE__ ) ) )
+	if ( !isset( $_POST['pirate_rogue_metabox_attributes_nonce'] ) || !wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['pirate_rogue_metabox_attributes_nonce'] ) ), basename( __FILE__ ) ) )
 		return $post_id;
 
 
@@ -133,8 +133,8 @@ function pirate_rogue_save_metabox_attributes( $post_id, $post ) {
         if ($piratenkleider_untertitel) {
             delete_post_meta( $post_id, 'piratenkleider_subtitle', $piratenkleider_untertitel );	
         }
-        pirate_rogue_save_standard('pirate_rogue_subtitle', $_POST['pirate_rogue_metabox_untertitel'], $post_id, 'text');
-        pirate_rogue_save_standard('pirate_rogue_canonical', $_POST['pirate_rogue_metabox_canonical'], $post_id, 'url');
+        pirate_rogue_save_standard('pirate_rogue_subtitle', isset( $_POST['pirate_rogue_metabox_untertitel'] ) ? wp_unslash( $_POST['pirate_rogue_metabox_untertitel'] ) : '', $post_id, 'text');
+        pirate_rogue_save_standard('pirate_rogue_canonical', isset( $_POST['pirate_rogue_metabox_canonical'] ) ? wp_unslash( $_POST['pirate_rogue_metabox_canonical'] ) : '', $post_id, 'post', 'url');
 
 }
 

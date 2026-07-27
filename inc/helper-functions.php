@@ -65,7 +65,7 @@ if ( ! function_exists( 'pirate_rogue_form_text' ) ) :
 	    } else {
 		echo ' class="large-text"';
 	    }
-	    echo ' name="'.$name.'" id="'.$name.'" value="'.$prevalue.'"';
+	    echo ' name="'.$name.'" id="'.$name.'" value="'.esc_attr( $prevalue ).'"';
 	    if (strlen(trim($placeholder))) {
 		echo ' placeholder="'.$placeholder.'"';
 	    }
@@ -98,7 +98,7 @@ if ( ! function_exists( 'pirate_rogue_form_email' ) ) :
 	    } else {
 		echo ' class="large-text"';
 	    }
-	    echo ' name="'.$name.'" id="'.$name.'" value="'.$prevalue.'"';
+	    echo ' name="'.$name.'" id="'.$name.'" value="'.esc_attr( $prevalue ).'"';
 	    if (strlen(trim($placeholder))) {
 		echo ' placeholder="'.$placeholder.'"';
 	    }
@@ -127,7 +127,7 @@ if ( ! function_exists( 'pirate_rogue_form_number' ) ) :
 	     
 	    echo '	<input type="number" ';
 	   
-	    echo 'name="'.$name.'" id="'.$name.'" value="'.$prevalue.'"';
+	    echo 'name="'.$name.'" id="'.$name.'" value="'.esc_attr( $prevalue ).'"';
 	    if ($min>0) {
 		echo ' min="'.$min.'"';
 	    }
@@ -160,7 +160,7 @@ if ( ! function_exists( 'pirate_rogue_form_url' ) ) :
 	    echo '	<label for="'.$name.'">';
 	    echo $labeltext;
 	    echo "</label><br />\n";
-	    echo '	<input type="url" class="large-text" name="'.$name.'" id="'.$name.'" value="'.$prevalue.'"';
+	    echo '	<input type="url" class="large-text" name="'.$name.'" id="'.$name.'" value="'.esc_attr( $prevalue ).'"';
 	    if (strlen(trim($placeholder))) {
 		echo ' placeholder="'.$placeholder.'"';
 	    }
@@ -384,12 +384,12 @@ if ( ! function_exists( 'pirate_rogue_form_link' ) ) :
 	    echo "<p>\n";
 	    echo '<label for="title_'.$rand.'_'.$name.'">'.__('Title','pirate-rogue');   
 	    echo "</label><br />\n";
-	    echo '<input type="text" class="large-text" name="'.$name.'_title" id="title_'.$rand.'_'.$name.'" value="'.$pretitle.'">';
+	    echo '<input type="text" class="large-text" name="'.$name.'_title" id="title_'.$rand.'_'.$name.'" value="'.esc_attr( $pretitle ).'">';
 	    echo "</p>\n";	    
 	    echo "<p>\n";
 	    echo '<label for="url_'.$rand.'_'.$name.'">'.__('URL','pirate-rogue');  
 	    echo "</label><br />\n";
-	    echo '<input type="url" class="large-text" name="'.$name.'_url" id="url_'.$rand.'_'.$name.'" value="'.$preurl.'" placeholder="https://">';
+	    echo '<input type="url" class="large-text" name="'.$name.'_url" id="url_'.$rand.'_'.$name.'" value="'.esc_url( $preurl ).'" placeholder="https://">';
 	    echo "</p>";
 	    echo '<p><input class="button link_button_'.$name.'" name="link_button_'.$name.'" id="link_button_'.$name.'" type="button" value="'.__('Select link','pirate-rogue').'"></p>';
 	    echo "</div>\n";
