@@ -23,9 +23,9 @@ if (( is_active_sidebar( 'sidebar-1' ) && 'sidebar-no' != get_theme_mod( 'pirate
 	<aside id="secondary" class="sidebar widget-area"> 
 	    <?php if ($preauthor) {		
 		if (isset($title)) {  
-		    echo '<h2 class="widget-title">'.$title.'</h2>';
+		    echo '<h2 class="widget-title">'.esc_html( $title ).'</h2>';
 		}
-		echo do_shortcode( '[pirate id="'.$preauthor.'" format="'.$format.'" style="'.$style.'" showcontent="0"]' ); 
+		echo do_shortcode( '[pirate id="'.esc_attr( $preauthor ).'" format="'.esc_attr( $format ).'" style="'.esc_attr( $style ).'" showcontent="0"]' ); 
 	    }
 	    if ( is_active_sidebar( 'sidebar-1' ) && 'sidebar-no' != get_theme_mod( 'pirate_rogue_sidebar' ) ) {
 		 dynamic_sidebar( 'sidebar-1' );

@@ -16,9 +16,9 @@
 		?>
 	</div><!-- .author-pic -->
 	<div class="author-heading">
-		<h3 class="author-title"><span><?php esc_html_e( 'About', 'pirate-rogue'); ?></span><?php printf( "<a href='" .  esc_url(get_author_posts_url( get_the_author_meta( 'ID' ) )) . "' rel='author'>" . get_the_author() . "</a>" ); ?></h3>
+		<h3 class="author-title"><span><?php esc_html_e( 'About', 'pirate-rogue'); ?></span><?php printf( "<a href='" .  esc_url(get_author_posts_url( get_the_author_meta( 'ID' ) )) . "' rel='author'>" . esc_html( get_the_author() ) . "</a>" ); ?></h3>
 	</div><!-- end .author-heading -->
-	<p class="author-bio"><?php the_author_meta( 'description' ); ?></p>
+	<p class="author-bio"><?php echo wp_kses_post( get_the_author_meta( 'description' ) ); ?></p>
 	<div class="author-links">
 		
 		<?php if(get_the_author_meta('user_url') ): ?>
@@ -28,11 +28,11 @@
                 foreach ( $to_remove as $item ) {
                     $author_url = str_replace($item, '', $author_url);
                 }
-		echo '<a class="author-website" href=' . get_the_author_meta('user_url') .'><span class="fa fa-link"></span> '  . $author_url . ' </a>';
+		echo '<a class="author-website" href="' . esc_url( get_the_author_meta('user_url') ) . '"><span class="fa fa-link"></span> '  . esc_html( $author_url ) . ' </a>';
 		?>
 		<?php endif; ?>
 		<?php if(get_the_author_meta('twitter') ): ?>
-			<a class="author-twitter" href="https://www.twitter.com/<?php echo get_the_author_meta('twitter'); ?>"><span class="fa fa-twitter"></span><?php echo get_the_author_meta('twitter'); ?></a>
+			<a class="author-twitter" href="https://www.twitter.com/<?php echo esc_attr( get_the_author_meta('twitter') ); ?>"><span class="fa fa-twitter"></span><?php echo esc_html( get_the_author_meta('twitter') ); ?></a>
 		<?php endif; ?>
 
 

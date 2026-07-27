@@ -59,7 +59,7 @@ $blogname = get_bloginfo('name');
 				<?php if ( get_theme_mod( 'pirate_rogue_credit' ) ) : ?>
 					<li><?php echo wp_kses_post( get_theme_mod( 'pirate_rogue_credit' ) ); ?></li>
 				<?php else : ?>
-					<li class="copyright"><?php printf(esc_html__('Copyright &copy; %1$s %2$s', 'pirate-rogue'), date("Y"), $blogname ); ?></li>
+					<li class="copyright"><?php printf(esc_html__('Copyright &copy; %1$s %2$s', 'pirate-rogue'), date("Y"), esc_html( $blogname ) ); ?></li>
 					<li class="wp-credit"><?php esc_html_e('Powered by', 'pirate-rogue') ?> <a href="<?php echo esc_url(__( 'https://wordpress.org/', 'pirate-rogue') ); ?>" rel="nofollow"><?php esc_html_e( 'WordPress', 'pirate-rogue'); ?></a></li>
 					<li class="theme-author">
 					    <?php printf( esc_html__( 'Theme: %1$s by %2$s', 'pirate-rogue'), '<a href="' . esc_url('https://github.com/Piratenpartei/Pirate-Rogue/') . '" rel="nofollow">Pirate Rogue</a>','xwolf' ); ?>

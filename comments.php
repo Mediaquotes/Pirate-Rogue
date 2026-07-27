@@ -80,7 +80,7 @@ if ( post_password_required() ) {
     <?php } else {
         $url = get_theme_mod( 'pirate_rogue_externcomments_url', 'https://forum.piratenpartei.de' );
         $title = get_theme_mod( 'pirate_rogue_externcomments_title', esc_html__( 'Discuss this on our board', 'pirate-rogue') );
-        echo '<div class="externcomments"><a class="standard-btn maincolor-btn" href="'.$url.'"><span>'.$title.'</span></a></div>';
+        echo '<div class="externcomments"><a class="standard-btn maincolor-btn" href="'.esc_url( $url ).'"><span>'.esc_html( $title ).'</span></a></div>';
        
     }   ?> 
 </div><!-- end #comments .comments-area -->
