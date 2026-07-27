@@ -295,11 +295,18 @@ $pirate_rogue_options = array(
             ),
             'pirate_rogue_h1noupper' => array(
                   'type'    => 'toggle-switch',
-                  'title'   => esc_html__( 'Normal style for first headline', 'pirate-rogue'),                  
+                  'title'   => esc_html__( 'Normal style for first headline', 'pirate-rogue'),
                   'default' => false,
 		  'parent'  => 'pirate_rogue_section_metadata'
             ),
-            
+            'pirate_rogue_single_show_excerpt' => array(
+                  'type'    => 'toggle-switch',
+                  'title'   => __( 'Show Excerpt On Single Posts', 'pirate-rogue'),
+                  'label'   => __( 'Displays the manually written excerpt as an intro above the content on single posts.', 'pirate-rogue'),
+                  'default' => false,
+		  'parent'  => 'pirate_rogue_section_metadata'
+            ),
+
             'pirate_rogue_section_comments'  => array(
                    'type'    => 'section',
                    'title'   =>  __( 'Comments', 'pirate-rogue'),
