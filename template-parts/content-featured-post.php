@@ -49,7 +49,7 @@ $thumbfallbackid = absint(get_theme_mod( 'pirate_rogue_fallback_slider' ));
                         }
                     $imagedata =  pirate_rogue_get_image_attributs($post_thumbnail_id);
                     if (isset($imagedata) && isset($imagedata['credits'])) {
-                        echo '<div class="credits">'.$imagedata['credits'].'</div>';
+                        echo '<div class="credits">'.esc_html( $imagedata['credits'] ).'</div>';
                     }  
                     ?>
             </div>

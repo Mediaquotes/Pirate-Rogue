@@ -51,14 +51,14 @@ $custom_class = get_post_meta($post->ID, 'post_class', true);
                                     $subtitle = $piratenkleider_untertitel;
                                 }
                                 if ($subtitle) {
-                                    echo '<h2 class="subtitle">'.$subtitle."</h2>\n";
+                                    echo '<h2 class="subtitle">'.esc_html($subtitle)."</h2>\n";
                                 }
                                                            
                                 
 				the_title( '<h1 class="entry-title" itemprop="headline">', '</h1>' );  
                                
 				if ( get_post_meta($post->ID, 'intro', true) ) { ?>
-					<p class="intro" itemprop="description"><?php echo $introtext; ?></p>
+					<p class="intro" itemprop="description"><?php echo wp_kses_post( $introtext ); ?></p>
 				<?php } else { ?>
 					<meta itemprop="description" content="<?php echo wp_strip_all_tags(get_the_excerpt(), true); ?>">
 				<?php } ?>
@@ -104,7 +104,7 @@ $custom_class = get_post_meta($post->ID, 'post_class', true);
                         $post_thumbnail_id = get_post_thumbnail_id( get_the_ID());
                         $imagedata =  pirate_rogue_get_image_attributs($post_thumbnail_id);
                         if (isset($imagedata) && isset($imagedata['credits'])) {
-                            echo '<figcaption>'.$imagedata['credits'].'</figcaption>';
+                            echo '<figcaption>'.esc_html( $imagedata['credits'] ).'</figcaption>';
                         }
                        ?>
 		</figure>
@@ -127,9 +127,9 @@ $custom_class = get_post_meta($post->ID, 'post_class', true);
 
 				if ($preauthor) {		
 				    if (isset($title)) {  
-					echo '<h2 class="pirate-crew-title">'.$title.'</h2>';
+					echo '<h2 class="pirate-crew-title">'.esc_html( $title ).'</h2>';
 				    }
-				    echo do_shortcode( '[pirate id="'.$preauthor.'" format="'.$format.'" style="'.$style.'" showcontent="0"]' ); 
+				    echo do_shortcode( '[pirate id="'.esc_attr( $preauthor ).'" format="'.esc_attr( $format ).'" style="'.esc_attr( $style ).'" showcontent="0"]' ); 
 				}
 			    }
 
@@ -152,7 +152,7 @@ $custom_class = get_post_meta($post->ID, 'post_class', true);
 
 			    $canonical = get_post_meta( get_the_ID(), 'pirate_rogue_canonical', true );
 			    if ($canonical) { ?>
-				<div class="canonical-link"><span><?php echo __('Origin: ','pirate-rogue');?></span><a href="<?php echo $canonical; ?>"><?php echo $canonical; ?></a></div>
+				<div class="canonical-link"><span><?php echo __('Origin: ','pirate-rogue');?></span><a href="<?php echo esc_url( $canonical ); ?>"><?php echo esc_html( $canonical ); ?></a></div>
 			    <?php }
                             
                             if (('' == get_theme_mod( 'pirate_rogue_front_hideauthor' ) ) &&  ('' == get_theme_mod( 'pirate_rogue_all_hideauthor' ) )) {
